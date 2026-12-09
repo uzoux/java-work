@@ -1,0 +1,51 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class ShoppingList {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        ArrayList<String> items = new ArrayList<>();
+
+        int choice = 0;
+
+        while (choice != 4) {
+            System.out.println("\n===== SHOPPING LIST =====");
+            System.out.println("1. Add item");
+            System.out.println("2. View items");
+            System.out.println("3. Remove item");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = input.nextInt();
+            input.nextLine();
+
+            if (choice == 1) {
+                System.out.print("Enter item name: ");
+                String item = input.nextLine();
+                items.add(item);
+                System.out.println("Item added!");
+
+            } else if (choice == 2) {
+                System.out.println("Shopping List: " + items);
+
+            } else if (choice == 3) {
+                System.out.print("Enter item to remove: ");
+                String item = input.nextLine();
+
+                if (items.remove(item)) {
+                    System.out.println("Item removed!");
+                } else {
+                    System.out.println("Item not found.");
+                }
+
+            } else if (choice == 4) {
+                System.out.println("Goodbye!");
+
+            } else {
+                System.out.println("Invalid choice.");
+            }
+        }
+
+        input.close();
+    }
+}
