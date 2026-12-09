@@ -1,0 +1,79 @@
+import java.util.Scanner;
+
+enum Food {
+    BURGER, PIZZA, FRIES
+}
+
+interface Order {
+    void displayOrder();
+}
+
+public class Restaurant implements Order {
+
+    Food food;
+    double total;
+
+    public double calculatePrice(double price) {
+        return price;
+    }
+
+    public double calculatePrice(double price, int quantity) {
+        return price * quantity;
+    }
+
+    public void displayOrder() {
+        System.out.println("\n===== ORDER SUMMARY =====");
+        System.out.println("Food: " + food);
+        System.out.println("Total: $" + total);
+        System.out.println("=========================");
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Restaurant order = new Restaurant();
+
+        System.out.println("===== RESTAURANT MENU =====");
+        System.out.println("1. Burger - $8");
+        System.out.println("2. Pizza - $12");
+        System.out.println("3. Fries - $4");
+
+        System.out.print("Choose your food: ");
+        int choice = input.nextInt();
+
+        double price;
+
+        if (choice == 1) {
+            order.food = Food.BURGER;
+            price = 8;
+        } else if (choice == 2) {
+            order.food = Food.PIZZA;
+            price = 12;
+        } else if (choice == 3) {
+            order.food = Food.FRIES;
+            price = 4;
+        } else {
+            System.out.println("Invalid choice.");
+            input.close();
+            return;
+        }
+
+        System.out.print("Enter quantity: ");
+        int quantity = input.nextInt();
+
+        if (quantity <= 0) {
+            System.out.println("Invalid quantity.");
+            input.close();
+            return;
+        }
+
+        if (quantity == 1) {
+            order.total = order.calculatePrice(price);
+        } else {
+            order.total = order.calculatePrice(price, quantity);
+        }
+
+        order.displayOrder();
+
+        input.close();
+    }
+}
