@@ -1,0 +1,86 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class Hangman {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+        Random random = new Random();
+
+        String[] words = {"SOCCER", "COMPUTER", "JAVA",
+                          "GAMING", "MUSIC"};
+
+        String secretWord = words[random.nextInt(words.length)];
+        String guessedLetters = "";
+
+        int incorrectGuesses = 0;
+        int maxAttempts = 6;
+        boolean won = false;
+
+        System.out.println("Welcome to Hangman!");
+
+        while (incorrectGuesses < maxAttempts && !won) {
+
+            String hiddenWord = "";
+
+            for (int i = 0; i < secretWord.length(); i++) {
+
+                char letter = secretWord.charAt(i);
+
+                if (guessedLetters.indexOf(letter) >= 0) {
+                    hiddenWord += letter;
+                } else {
+                    hiddenWord += "_";
+                }
+            }
+
+            System.out.printf("%nWord: %s%n", hiddenWord);
+
+            if (hiddenWord.equals(secretWord)) {
+                won = true;
+                break;
+            }
+
+            int remaining = Math.max(0, maxAttempts - incorrectGuesses);
+
+            System.out.printf("Incorrect guesses: %d%n", incorrectGuesses);
+            System.out.printf("Remaining attempts: %d%n", remaining);
+            System.out.printf("Guessed letters: %s%n", guessedLetters);
+
+            System.out.print("Guess a letter: ");
+            String guess = input.nextLine().toUpperCase();
+
+            if (guess.length() != 1 ||
+                !Character.isLetter(guess.charAt(0))) {
+
+                System.out.println("Please enter one letter.");
+                continue;
+            }
+
+            if (guessedLetters.contains(guess)) {
+                System.out.println("You already guessed that letter.");
+                continue;
+            }
+
+            guessedLetters += guess;
+
+            if (secretWord.contains(guess)) {
+                System.out.println("Correct guess!");
+            } else {
+                System.out.println("Incorrect guess!");
+                incorrectGuesses++;
+            }
+        }
+
+        if (won) {
+            System.out.println("\nCongratulations! You won!");
+        } else {
+            System.out.println("\nGame over! You lost!");
+        }
+
+        System.out.printf("The secret word was: %s%n", secretWord);
+
+        input.close();
+    }
+}
